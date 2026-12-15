@@ -2,7 +2,6 @@ body {
   background: #222;
 }
 
-
 .ease-in-out {
 	transition: all 0.25s ease-in-out;
 }
@@ -72,7 +71,8 @@ div.sidebar {
 .sidebar-main {
   display: none;
   position: absolute;
-  background: #69201b;
+  background: rgba(120, 38, 30, 0.8);
+  border-radius: 2px;
   left: 10px;
   padding: 10px;
   padding-top: 30px;
@@ -113,5 +113,132 @@ div.click-block {
   padding-top: -10px;
   cursor: pointer;
   z-index: 11;
+}
+
+.page {
+  width: min(760px, 100%);
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+  text-align: left;
+  color: #d5d5d5;
+}
+
+.page h1,
+.page h2 {
+  color: #f2f2f2;
+}
+
+.page p + p {
+  margin-top: 1rem;
+}
+
+.feature-list {
+  padding: 0;
+  list-style: none;
+}
+
+.feature-list li {
+  margin: 0.85rem 0;
+}
+
+.feature-list span {
+  display: block;
+  color: #bdbdbd;
+}
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: flex-start;
+  margin: 5px 0;
+  padding: 5px;
+  border: 1px solid slategray;
+}
+
+.filter-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+button.choice {
+  border: 1px solid slategray;
+  border-radius: 3px;
+  padding: 0.45rem 0.7rem;
+  background: #1c1c1c;
+  color: #d5d5d5;
+  cursor: pointer;
+}
+
+button.choice.on {
+  background: #15256f;
+  color: white;
+}
+
+.preview {
+  width: min(100%, 600px);
+  min-height: 220px;
+  background: #1a1a1a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preview img {
+  max-width: 100%;
+  max-height: 420px;
+}
+
+button.download {
+  border: 1px solid #3a3a3a;
+  border-radius: 3px;
+  padding: 0.7rem 1rem;
+  background: #2a2a2a;
+  color: #6d6d6d;
+  cursor: not-allowed;
+  transition: background 0.25s ease-in-out, color 0.25s ease-in-out, box-shadow 0.25s ease-in-out;
+}
+
+button.download.ready {
+  background: #1f7a3a;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 0 16px #3dff9a;
+}
+
+@keyframes element-loading {
+  from {
+    transform: translate(-50%, -50%) rotate(45deg) translateX(0);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(45deg) translateX(12.5%);
+  }
+}
+
+.loading {
+  position: relative;
+  overflow: hidden;
+  color: transparent;
+  pointer-events: none;
+  background-color: #2a2a2a;
+}
+
+.loading::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 800%;
+  height: 800%;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #2a2a2a 0%,
+    #2a2a2a 3.75%,
+    #555555 6.25%,
+    #2a2a2a 8.75%,
+    #2a2a2a 12.5%
+  );
+  animation: element-loading 1.3s linear infinite;
 }
 

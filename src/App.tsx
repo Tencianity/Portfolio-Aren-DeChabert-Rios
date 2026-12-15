@@ -1,24 +1,26 @@
-import { useState, useRef, useEffect } from "react";
+import { useRef, useState } from "react";
 import "./App.css";
 import Home from "./Home.tsx";
-import About from "./About.tsx";
+import Filter from "./Filter.tsx";
 
 function App() {
-  const [count, setCount] = useState(0);
   const [page, setPage] = useState("home");
-  //  const clickerRef = useRef(null);
+  const menuRef = useRef<HTMLInputElement>(null);
 
-  //  useEffect(() => {
-  //    document.querySelector("#menu-toggle").setAttribute("checked", "true");
-  //  }, []);
+  function openPage(next: string) {
+    setPage(next);
+    if (menuRef.current) menuRef.current.checked = false;
+  }
 
   return (
     <>
       <div className="sidebar">
-        <input className="hamburger" id="menu-toggle" type="checkbox" />
+        <input ref={menuRef} className="hamburger" id="menu-toggle" type="checkbox" />
         <label className="menu-button" htmlFor="menu-toggle">
           <div
-            onClick={() => document.querySelector("#menu-toggle").setAttribute("checked", "true")}
+            onClick={() =>
+              document.querySelector<HTMLInputElement>("#menu-toggle")?.setAttribute("checked", "true")
+            }
             className="click-block"
           >
             <span></span>
@@ -26,11 +28,11 @@ function App() {
         </label>
 
         <div className="sidebar-main">
-          <button className="nav-button" onClick={() => setPage("home")}>
+          <button className="nav-button" onClick={() => openPage("home")}>
             Home
           </button>
-          <button className="nav-button" onClick={() => setPage("about")}>
-            About
+          <button className="nav-button" onClick={() => openPage("filter")}>
+            Filter
           </button>
         </div>
 
@@ -38,7 +40,7 @@ function App() {
       </div>
 
       {page == "home" && <Home />}
-      {page == "about" && <About />}
+      {page == "filter" && <Filter />}
     </>
   );
 }

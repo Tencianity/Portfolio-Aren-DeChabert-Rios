@@ -1,14 +1,20 @@
-import { useState } from "react";
 import "./App.css";
 
 function Home() {
-  const [count, setCount] = useState(0);
-  const [page, setPage] = useState("home");
-
   return (
-    <>
-      <h1> Home </h1>
-    </>
+    <main className="page">
+      <h1>Home</h1>
+      <p>
+        This site is a pseudo-resume for the programming projects I have made
+        as a computer scientist. Each page takes one project and shows what it
+        does, the features it actually implements, and a way to try the work
+        instead of only reading about it.
+      </p>
+      <p>
+        The first project is a C image filter. Open Filter in the menu to see
+        the effects it can apply, then run them on a BMP or PNG of your own.
+      </p>
+    </main>
   );
 }
 
