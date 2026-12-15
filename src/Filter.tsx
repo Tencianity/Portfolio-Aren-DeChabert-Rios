@@ -90,7 +90,7 @@ function Filter() {
         setRunning(true);
         setReady(false);
         setStatus(
-          `Running ${selected.map((id) => `--${id}`).join(", then ")}…`,
+          `Running ${selected.map((id) => `--${id}`).join(" ")}…`,
         );
 
         const response = await fetch(
@@ -162,9 +162,9 @@ function Filter() {
 
       <h2>Try it</h2>
       <p>
-        Upload an image and turn on any filters. Each selected filter runs the
-        copied <code>bin/filter</code> program once, in order, and the page
-        waits until the last file comes back.
+        Upload an image and turn on any filters. They are passed together to
+        one run of <code>bin/filter</code>, in the order you turn them on, and
+        the page waits until that file comes back.
       </p>
 
 

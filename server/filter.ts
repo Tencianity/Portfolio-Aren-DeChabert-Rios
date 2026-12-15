@@ -18,31 +18,37 @@ const flags: Record<string, string> = {
   blueshift: "--blueshift",
 };
 
-function runFilter(flag: string, infile: string, outfile: string) {
+function runFilter(selected: string[], infile: string, outfile: string) {
+  const args = selected.map((name) => flags[name]).concat(infile, outfile);
   return new Promise<void>((resolve, reject) => {
-    execFile(binary, [flag, infile, outfile], (error, _stdout, stderr) => {
-      if (error) {
-        reject(new Error(stderr.trim() || error.message));
-        return;
-      }
-      resolve();
-    });
+    execFile(
+      binary,
+      args,
+      { maxBuffer: 16 * 1024 * 1024 },
+      (error, stdout, stderr) => {
+        const detail = `${stderr}${stdout}`.trim();
+        if (error) {
+          reject(new Error(detail || error.message));
+          return;
+        }
+        resolve();
+      },
+    );
   });
 }
 
 async function applyFilters(image: Buffer, ext: string, selected: string[]) {
   const dir = await mkdtemp(path.join(tmpdir(), "filter-"));
   try {
-    let current = path.join(dir, `input.${ext}`);
-    await writeFile(current, image);
-
-    for (let i = 0; i < selected.length; i++) {
-      const next = path.join(dir, `step-${i}.${ext}`);
-      await runFilter(flags[selected[i]], current, next);
-      current = next;
+    const input = path.join(dir, `input.${ext}`);
+    const output = path.join(dir, `output.${ext}`);
+    await writeFile(input, image);
+    await runFilter(selected, input, output);
+    const filtered = await readFile(output);
+    if (filtered.length === 0) {
+      throw new Error("The filter program returned an empty file.");
     }
-
-    return await readFile(current);
+    return filtered;
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
