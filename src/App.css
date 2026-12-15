@@ -1,0 +1,117 @@
+body {
+  background: #222;
+}
+
+
+.ease-in-out {
+	transition: all 0.25s ease-in-out;
+}
+
+/* Define hamburger menu sidebar */
+div.sidebar {
+  position: absolute;
+  display: flex;
+  background: transparent;
+  margin: 0px;
+  padding: 10px;
+  width: 200px;
+  height: 500px;
+  overflow: hidden;
+}
+
+.menu-button {
+  display: inline-block;
+  cursor: pointer;
+}
+
+.menu-button span,
+.menu-button span::before,
+.menu-button span::after {
+  display: block;
+  background-color: #333;
+  height: 5px;
+  width: 30px;
+  border-radius: 3px;
+  position: absolute;
+  top: 20px;
+  transition: all 0.3s;
+}
+
+.menu-button span::before {
+  content: '';
+  top: -10px;
+}
+
+.menu-button span::after {
+  content: '';
+  top: 10px;
+}
+
+#menu-toggle {
+  display: none;
+}
+
+#menu-toggle:checked + .menu-button span {
+  background-color: transparent;
+}
+
+#menu-toggle:checked + .menu-button span::before {
+  z-index: 10;
+  transform: rotate(45deg);
+  background: #000;
+  top: 0;
+}
+
+#menu-toggle:checked + .menu-button span::after {
+  z-index: 10;
+  transform: rotate(-45deg);
+  background: #000;
+  top: 0;
+}
+
+.sidebar-main {
+  display: none;
+  position: absolute;
+  background: #69201b;
+  left: 10px;
+  padding: 10px;
+  padding-top: 30px;
+  width: 200px;
+  box-shadow: 1px 2px 2px #471d1a;
+}
+
+#menu-toggle:checked ~ .sidebar-main {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+button.nav-button {
+  border: 1px solid slategray;
+  border-radius: 3px;
+  margin: 10px;
+  margin-left: 25px;
+  padding: 10px 5px;
+  width: 50%;
+  height: 50px;
+  background: #15256f;
+  text-align: center;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 2px black;
+}
+
+button.nav-button:hover {
+  transform: translateY(2px);
+  transition: transform 0.1s ease-in-out;
+  box-shadow: 0 0;
+}
+
+div.click-block {
+  position: absolute;
+  width: 30px;
+  height: 45px;
+  padding-top: -10px;
+  cursor: pointer;
+  z-index: 11;
+}
+
