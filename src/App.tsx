@@ -3,6 +3,7 @@ import "./App.css";
 import Home from "./Home.tsx";
 import Filter from "./Filter.tsx";
 import Raytracer from "./Raytracer.tsx";
+import Escape from "./Escape.tsx";
 
 function App() {
   const [page, setPage] = useState("home");
@@ -38,6 +39,9 @@ function App() {
           <button className="nav-button" onClick={() => openPage("tracer")}>
             Tracer
           </button>
+          <button className="nav-button" onClick={() => openPage("escape")}>
+            Escape Guy
+          </button>
         </div>
 
         <div className="sidebar-footer"></div>
@@ -46,6 +50,7 @@ function App() {
       {page == "home" && <Home />}
       {page == "filter" && <Filter />}
       {page == "tracer" && <Raytracer />}
+      {page == "escape" && <Escape />}
     </>
   );
 }

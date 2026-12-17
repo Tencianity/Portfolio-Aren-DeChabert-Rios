@@ -15,6 +15,8 @@ function Home() {
         the effects it can apply, then run them on a BMP or PNG of your own.
         Tracer is a ray tracer a partner and I wrote for Appalhack 2026. The
         page draws a scene with the same shading and lets you turn it around.
+        Escape Guy is a Unity game two teammates and I finished in 24 hours at
+        the 2025 Appalachian State hackathon.
       </p>
     </main>
   );

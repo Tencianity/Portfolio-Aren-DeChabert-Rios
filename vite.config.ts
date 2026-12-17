@@ -5,6 +5,7 @@ import { filterDemo } from './server/filter.ts'
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: "./",
   plugins: [
     react(),
     babel({ presets: [reactCompilerPreset()] }),
