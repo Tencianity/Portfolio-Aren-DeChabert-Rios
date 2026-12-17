@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import "./App.css";
+import { runFilter } from "./runFilter.ts";
 
 const filters = [
   {
@@ -93,19 +94,15 @@ function Filter() {
           `Running ${selected.map((id) => `--${id}`).join(" ")}…`,
         );
 
-        const response = await fetch(
-          `/api/filter?ext=${ext}&filters=${selected.join(",")}`,
-          { method: "POST", body: file },
-        );
-        if (cancelled) return;
-
-        if (!response.ok) {
+        let filtered: Blob;
+        try {
+          filtered = await runFilter(file, selected);
+        } catch (error) {
+          if (cancelled) return;
           setRunning(false);
-          setStatus(await response.text());
+          setStatus(error instanceof Error ? error.message : "Filter failed.");
           return;
         }
-
-        const filtered = await response.blob();
         if (cancelled) return;
 
         const url = URL.createObjectURL(filtered);
@@ -163,8 +160,8 @@ function Filter() {
       <h2>Try it</h2>
       <p>
         Upload an image and turn on any filters. They are passed together to
-        one run of <code>bin/filter</code>, in the order you turn them on, and
-        the page waits until that file comes back.
+        one run of the C program, compiled to WebAssembly, in the order you
+        turn them on. The browser runs that module and shows the file it writes.
       </p>
 
 
