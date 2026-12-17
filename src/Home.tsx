@@ -13,6 +13,8 @@ function Home() {
       <p>
         The first project is a C image filter. Open Filter in the menu to see
         the effects it can apply, then run them on a BMP or PNG of your own.
+        Tracer is a ray tracer a partner and I wrote for Appalhack 2026. The
+        page draws a scene with the same shading and lets you turn it around.
       </p>
     </main>
   );

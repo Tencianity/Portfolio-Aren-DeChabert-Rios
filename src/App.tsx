@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import "./App.css";
 import Home from "./Home.tsx";
 import Filter from "./Filter.tsx";
+import Raytracer from "./Raytracer.tsx";
 
 function App() {
   const [page, setPage] = useState("home");
@@ -34,6 +35,9 @@ function App() {
           <button className="nav-button" onClick={() => openPage("filter")}>
             Filter
           </button>
+          <button className="nav-button" onClick={() => openPage("tracer")}>
+            Tracer
+          </button>
         </div>
 
         <div className="sidebar-footer"></div>
@@ -41,6 +45,7 @@ function App() {
 
       {page == "home" && <Home />}
       {page == "filter" && <Filter />}
+      {page == "tracer" && <Raytracer />}
     </>
   );
 }

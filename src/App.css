@@ -116,6 +116,7 @@ div.click-block {
 }
 
 .page {
+  box-sizing: border-box;
   width: min(760px, 100%);
   margin: 0 auto;
   padding: 2.5rem 1.5rem 4rem;
@@ -240,5 +241,17 @@ button.download.ready {
     #2a2a2a 12.5%
   );
   animation: element-loading 1.3s linear infinite;
+}
+
+.page a {
+  color: #9db4ff;
+}
+
+.trace-view {
+  width: min(100%, 640px);
+  height: auto;
+  background: #1a1a1a;
+  cursor: grab;
+  touch-action: none;
 }
 
