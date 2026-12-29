@@ -96,14 +96,15 @@ div.sidebar {
   box-shadow: var(--shadow);
   /* Button center sits 9px in and 30px above this panel. */
   transform-origin: 9px -30px;
-  transform: scale(0.8);
+  /* 0.18 keeps the closed panel about the size of the 45px button. */
+  transform: scale(0.18);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
   transition:
-    transform 200ms cubic-bezier(0.2, 0, 0, 1),
-    opacity 150ms ease,
-    visibility 0s linear 200ms;
+    transform 320ms cubic-bezier(0.2, 0, 0, 1),
+    opacity 90ms ease,
+    visibility 0s linear 320ms;
 }
 
 #menu-toggle:checked ~ .sidebar-main {
@@ -112,8 +113,8 @@ div.sidebar {
   visibility: visible;
   pointer-events: auto;
   transition:
-    transform 200ms cubic-bezier(0.2, 0, 0, 1),
-    opacity 150ms ease,
+    transform 320ms cubic-bezier(0.2, 0, 0, 1),
+    opacity 80ms ease,
     visibility 0s linear 0s;
 }
 
