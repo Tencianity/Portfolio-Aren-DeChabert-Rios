@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./App.css";
 import Home from "./Home.tsx";
 import Filter from "./Filter.tsx";
@@ -13,6 +13,22 @@ function App() {
     setPage(next);
     if (menuRef.current) menuRef.current.checked = false;
   }
+
+  useEffect(() => {
+    function closeIfOutside(event: PointerEvent) {
+      const menu = menuRef.current;
+      if (!menu?.checked) return;
+      const target = event.target;
+      if (!(target instanceof Node)) return;
+      const button = document.querySelector(".menu-button");
+      const panel = document.querySelector(".sidebar-main");
+      if (button?.contains(target) || panel?.contains(target)) return;
+      menu.checked = false;
+    }
+
+    document.addEventListener("pointerdown", closeIfOutside);
+    return () => document.removeEventListener("pointerdown", closeIfOutside);
+  }, []);
 
   return (
     <>
