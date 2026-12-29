@@ -29,7 +29,6 @@ div.sidebar {
   background: var(--surface);
   border: 1px solid var(--border);
   box-shadow: var(--shadow);
-  backdrop-filter: blur(16px);
   cursor: pointer;
 }
 
@@ -90,10 +89,9 @@ div.sidebar {
   width: 220px;
   padding: 10px;
   border-radius: 18px;
-  background: #1e1a17;
+  background: var(--surface-container);
   border: 1px solid var(--border);
   box-shadow: var(--shadow);
-  backdrop-filter: blur(18px);
 }
 
 #menu-toggle:checked ~ .sidebar-main {
@@ -119,7 +117,8 @@ button.nav-button {
 
 button.nav-button:hover {
   background: var(--accent-bg);
-  border-color: var(--accent-border);
+  border-color: var(--accent-bg);
+  color: var(--accent-bg-ink);
 }
 
 div.click-block {
@@ -179,7 +178,7 @@ div.click-block {
 .feature-list span {
   display: block;
   margin-top: 0.25rem;
-  color: #b3a79c;
+  color: var(--text-muted);
 }
 
 .demo {
@@ -191,13 +190,13 @@ div.click-block {
   padding: 1.1rem;
   border-radius: 20px;
   border: 1px solid var(--border);
-  background: #1e1a17;
+  background: var(--surface-container);
   box-shadow: var(--shadow);
 }
 
 .demo input[type="file"] {
   font: inherit;
-  color: #b3a79c;
+  color: var(--text-muted);
 }
 
 .demo input[type="file"]::file-selector-button {
@@ -212,8 +211,9 @@ div.click-block {
 }
 
 .demo input[type="file"]::file-selector-button:hover {
-  border-color: var(--accent-border);
+  border-color: var(--accent-bg);
   background: var(--accent-bg);
+  color: var(--accent-bg-ink);
 }
 
 .filter-choices {
@@ -226,20 +226,20 @@ button.choice {
   border: 1px solid var(--border);
   border-radius: 999px;
   padding: 0.45rem 0.85rem;
-  background: #2a2420;
+  background: var(--surface);
   color: var(--text);
   font: inherit;
   cursor: pointer;
 }
 
 button.choice:hover {
-  border-color: var(--accent-border);
+  border-color: var(--outline);
   color: var(--text-h);
 }
 
 button.choice.on {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
   color: var(--accent-ink);
 }
 
@@ -247,7 +247,7 @@ button.choice.on {
   width: min(100%, 640px);
   min-height: 220px;
   border-radius: 16px;
-  background: #120f0d;
+  background: var(--surface-low);
   border: 1px solid var(--border);
   display: flex;
   align-items: center;
@@ -265,15 +265,15 @@ button.download {
   border-radius: 999px;
   padding: 0.7rem 1.1rem;
   background: var(--surface);
-  color: #8d8278;
+  color: var(--text-muted);
   font: 600 0.95rem/1 var(--heading);
   cursor: not-allowed;
   transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
 }
 
 button.download.ready {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
   color: var(--accent-ink);
   cursor: pointer;
 }
@@ -292,7 +292,7 @@ button.download.ready {
   overflow: hidden;
   color: transparent;
   pointer-events: none;
-  background-color: #2a2420;
+  background-color: var(--surface);
 }
 
 .loading::after {
@@ -304,11 +304,11 @@ button.download.ready {
   height: 800%;
   background-image: repeating-linear-gradient(
     90deg,
-    #2a2420 0%,
-    #2a2420 3.75%,
-    #4a3424 6.25%,
-    #2a2420 8.75%,
-    #2a2420 12.5%
+    var(--surface) 0%,
+    var(--surface) 3.75%,
+    var(--accent-bg) 6.25%,
+    var(--surface) 8.75%,
+    var(--surface) 12.5%
   );
   animation: element-loading 1.3s linear infinite;
 }
@@ -329,12 +329,12 @@ button.download.ready {
   display: block;
   border-radius: 16px;
   border: 1px solid var(--border);
-  background: #120f0d;
+  background: var(--surface-low);
 }
 
 .shots figcaption {
   margin-top: 0.45rem;
-  color: #b3a79c;
+  color: var(--text-muted);
   font-size: 0.92rem;
 }
 
@@ -352,7 +352,7 @@ button.download.ready {
   padding: 0;
   border: 0;
   background: transparent;
-  color: #ffd0ad;
+  color: var(--tertiary);
   font-size: 0.82rem;
   line-height: 1.5;
   white-space: pre;
@@ -368,11 +368,11 @@ button.download.ready {
 }
 
 .page a:hover {
-  color: #ffb27a;
+  color: var(--tertiary);
 }
 
 .status {
-  color: #b3a79c;
+  color: var(--text-muted);
   font-size: 0.95rem;
 }
 
@@ -380,7 +380,7 @@ button.download.ready {
   width: min(100%, 640px);
   height: auto;
   border-radius: 16px;
-  background: #120f0d;
+  background: var(--surface-low);
   border: 1px solid var(--border);
   cursor: grab;
   touch-action: none;

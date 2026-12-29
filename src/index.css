@@ -1,14 +1,22 @@
 :root {
-  --text: #d7cfc6;
-  --text-h: #fff6ee;
-  --bg: #161311;
-  --border: rgba(255, 168, 92, 0.22);
-  --code-bg: #2c241c;
-  --accent: #ff7a2f;
-  --accent-ink: #2a1408;
-  --accent-bg: #3a2418;
-  --accent-border: #ff7a2f;
-  --surface: #241f1b;
+  /* Seed #ff7a2f. Material Fidelity, dark, spec 2021. */
+  --text: #f5ded4;
+  --text-h: #f5ded4;
+  --text-muted: #dfc0b2;
+  --bg: #1c110c;
+  --border: #584238;
+  --outline: #a78b7f;
+  --code-bg: #251913;
+  --accent: #ffb693;
+  --accent-ink: #612400;
+  --accent-fill: #ff7a2f;
+  --accent-bg: #6f371a;
+  --accent-bg-ink: #f1a27d;
+  --accent-border: #ffb693;
+  --tertiary: #65d3ff;
+  --surface: #342721;
+  --surface-container: #291d17;
+  --surface-low: #160c07;
   --shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
 
   --sans: "IBM Plex Sans", "Segoe UI", sans-serif;
@@ -86,6 +94,6 @@ code {
   line-height: 135%;
   padding: 2px 7px;
   background: var(--code-bg);
-  border: 1px solid var(--accent-border);
-  color: #ffd0ad;
+  border: 1px solid var(--border);
+  color: var(--tertiary);
 }
